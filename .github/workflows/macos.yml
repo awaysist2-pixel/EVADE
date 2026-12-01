@@ -1,4 +1,4 @@
-﻿name: Build EVADE for macOS
+name: Build EVADE for macOS
 
 on:
   workflow_dispatch:
@@ -25,15 +25,15 @@ jobs:
 
     steps:
       - name: Download EVADE source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           version: 11.9.0
 
       - name: Install Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
@@ -94,7 +94,7 @@ jobs:
             "dist/EVADE-macOS-${{ matrix.arch }}.dmg"
 
       - name: Upload Mac installer
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: EVADE-macOS-${{ matrix.arch }}
           path: dist/EVADE-macOS-${{ matrix.arch }}.dmg
